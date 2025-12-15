@@ -5,6 +5,13 @@ REM This script starts both the frontend and backend servers and opens the brows
 REM Change to the script's directory (where the batch file is located)
 cd /d "%~dp0"
 
+REM Set default port if not specified
+if "%PORT%"=="" set PORT=7881
+
+echo Frontend will run on port: %PORT%
+echo (Set PORT environment variable to change, e.g., set PORT=3000)
+echo.
+
 REM Check if Node.js is installed
 where node >nul 2>&1
 if %ERRORLEVEL% NEQ 0 (
@@ -35,13 +42,13 @@ if not exist "server\venv\Scripts\activate.bat" (
 
 REM Start npm start in a new window so the browser opening doesn't block
 echo Starting BGBye application...
-start "BGBye Server" cmd /k "npm start"
+start "BGBye Server" cmd /k "set PORT=%PORT% && npm start"
 
-REM Wait for the servers to start (checking port 9877)
+REM Wait for the servers to start (checking the configured port)
 echo Waiting for servers to start...
 :wait_loop
 timeout /t 2 /nobreak >nul
-netstat -an | findstr ":9877.*LISTENING" >nul 2>&1
+netstat -an | findstr ":%PORT%.*LISTENING" >nul 2>&1
 if %ERRORLEVEL% NEQ 0 (
     goto wait_loop
 )
@@ -51,11 +58,11 @@ timeout /t 3 /nobreak >nul
 
 REM Open the browser
 echo Opening browser...
-start http://localhost:9877
+start http://localhost:%PORT%
 
 echo.
 echo BGBye is now running!
-echo Frontend: http://localhost:9877
+echo Frontend: http://localhost:%PORT%
 echo Backend API: http://localhost:9876
 echo.
 echo The server window will remain open. Close it to stop the application.

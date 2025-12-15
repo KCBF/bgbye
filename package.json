@@ -24,15 +24,19 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "concurrently \"set PORT=9877 && react-scripts start\" \"cd server && run.bat\"",
+    "start": "concurrently \"if not defined PORT set PORT=7881 && set PORT=%PORT% && react-scripts start\" \"cd server && run.bat\"",
+    "start:linux": "concurrently \"PORT=${PORT:-7881} react-scripts start\" \"cd server && ./run.sh\"",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "deploy": "npm run build && wrangler pages deploy ./build",
     "preview": "npm run build && wrangler pages dev ./build",
     "start-server": "cd server && run.bat",
+    "start-server:linux": "cd server && ./run.sh",
     "setup-server": "cd server && powershell -ExecutionPolicy Bypass -File setup.ps1",
-    "start-client": "set PORT=9877 && react-scripts start"
+    "setup-server:linux": "cd server && chmod +x setup.sh && ./setup.sh",
+    "start-client": "set PORT=7881 && react-scripts start",
+    "start-client:linux": "PORT=${PORT:-7881} react-scripts start"
   },
   "eslintConfig": {
     "extends": [
