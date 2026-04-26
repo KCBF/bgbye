@@ -51,8 +51,8 @@ To start both the web app and server, run:
 npm start
 ```
 
-## Moar notes
+## Notes
 
-I'm so sorry this is using the long dead create-react-app template! Was setting up Cloudflare Pages for the first time and their tutorial installed CRA 💀
+Built with Create React App. Migration to Vite planned for future updates.
 
-I'll move this stuff to Vite later
+Last updated: April 2026
